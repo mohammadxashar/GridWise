@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRIDWISE</title>
+<style>
+  :root { --bg:#141518; --panel:#1c1e22; --line:#2c2f35; --text:#e8e9ec; --muted:#9a9ea8; --red:#e10600; --good:#4cc38a; --bad:#e5645c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:12px 24px; border-bottom:1px solid var(--line); border-top:3px solid var(--red); position:sticky; top:0; background:var(--bg); z-index:5; }
+  h1 { font-size:18px; letter-spacing:.14em; margin:0; }
+  h1 span { color:var(--red); }
+  nav a { color:var(--muted); text-decoration:none; margin-right:16px; font-size:13px; }
+  nav a:hover { color:var(--text); }
+  .sub { color:var(--muted); font-size:12px; }
+  main { max-width:1200px; margin:0 auto; padding:8px 24px 56px; }
+  select, button.tab { background:var(--panel); color:var(--text); border:1px solid var(--line); padding:7px 12px; border-radius:4px; font:inherit; cursor:pointer; }
+  select { min-width:260px; }
+  button.tab.on { border-color:var(--red); color:#fff; box-shadow:inset 0 -2px 0 var(--red); }
+  button.tab:disabled { opacity:.45; cursor:not-allowed; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:6px; margin-top:22px; overflow:hidden; scroll-margin-top:70px; }
+  section > h2 { margin:0; padding:12px 16px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  section > h2 .grow { flex:1; }
+  h3 { margin:0; padding:14px 16px 6px; font-size:13px; color:var(--text); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:8px 12px; text-align:left; white-space:nowrap; border-bottom:1px solid var(--line); }
+  th { white-space:normal; vertical-align:bottom; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .pos { font-weight:700; color:var(--red); width:44px; }
+  .chip { display:inline-block; margin:1px 4px 1px 0; padding:1px 7px; border-radius:10px; background:#25282d; font-size:12px; }
+  .up { color:var(--good); } .down { color:var(--bad); } .flat { color:var(--muted); }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; padding:14px 16px; }
+  .kpi { background:#17191c; border:1px solid var(--line); border-radius:6px; padding:8px 14px; }
+  .kpi b { display:block; font-size:18px; } .kpi small { color:var(--muted); }
+  .bars { padding:12px 16px 16px; display:grid; grid-template-columns:220px 1fr 52px; gap:6px 12px; align-items:center; }
+  .bar { height:8px; background:var(--red); border-radius:2px; }
+  .note { padding:10px 16px; color:var(--muted); font-size:12px; }
+  .banner { margin:14px 16px 0; padding:9px 12px; background:#231d14; border:1px solid #4a3b1f; border-radius:4px; color:#e8c777; font-size:13px; }
+  .best { background:#201a1a; }
+  td.wrap { white-space:normal; min-width:260px; }
+  .compact th, .compact td { padding:6px 7px; }
+  .warn { color:#e8c777; font-size:12px; }
+  .cell { border-radius:3px; padding:2px 6px; }
+  #err { color:var(--bad); padding:16px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GRID<span>WISE</span></h1>
+  <nav><a href="#next">Next race</a><a href="#review">Race review</a><a href="#model">Model metrics</a></nav>
+  <span class="sub">Final race finishing-position prediction</span>
+</header>
+<main>
+  <div id="err"></div>
+
+  <section id="next" hidden>
+    <h2><span id="nexttitle"></span><span class="grow"></span><span id="nexttabs"></span></h2>
+    <div id="nextbanner"></div>
+    <div class="scroll"><table id="nexttbl"></table></div>
+    <div class="note" id="nextnote"></div>
+  </section>
+
+  <section id="review" hidden>
+    <h2><span id="racetitle">Race review</span><span class="grow"></span><select id="race" aria-label="Select race"></select></h2>
+    <div class="kpis" id="racekpis"></div>
+    <div class="scroll"><table id="tbl"></table></div>
+    <div class="note">Every prediction here is out-of-sample: made by a model trained only on earlier seasons. "Likely range" is the empirical 10th–90th percentile of the actual finish for that predicted position. Factors show what pushed the driver toward (+) or away from (−) a better finish.</div>
+  </section>
+
+  <section id="model" hidden>
+    <h2><span>Model metrics</span><span class="grow"></span><span id="mtabs"></span></h2>
+    <div class="note" id="msummary"></div>
+    <h3>Accuracy over all test races</h3>
+    <div class="scroll"><table id="mtbl" class="compact"></table></div>
+    <h3>Selected model vs baseline, paired by race</h3>
+    <div class="scroll"><table id="vtbl"></table></div>
+    <div class="note" id="vnote"></div>
+    <h3>Rank correlation by season</h3>
+    <div class="scroll"><table id="stbl"></table></div>
+    <h3>What the predicted positions turn out to be</h3>
+    <div class="scroll"><table id="ctbl" class="compact"></table></div>
+    <div class="note">Mean actual finish when the model predicted each position, with the 10th–90th percentile range. A perfectly calibrated ranking would have mean ≈ position; regression to the middle of the field is expected.</div>
+    <h3>What the model relies on</h3>
+    <div class="bars" id="imp"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL = { grid:'Grid slot', quali_pos:'Qualifying position', grid_rank:'Grid order', qbest_gap_pct:'Qualifying pace gap',
+  q1_gap_pct:'Q1 pace gap', fp_best_gap_pct:'Practice pace gap', fp_best_rank:'Practice rank',
+  drv_rank5:'Driver recent finishes', drv_rank5_rel:'Driver finish form vs field', cons_rank5:'Team recent finishes', cons_rank5_rel:'Team finish form vs field',
+  drv_grid5:'Driver recent grid slots', drv_grid5_rel:'Driver grid form vs field', cons_grid5:'Team recent grid slots', cons_grid5_rel:'Team grid form vs field',
+  drv_pts5:'Driver recent points', drv_gain10:'Places gained (10 races)', drv_dnf10:'Driver DNF rate', cons_dnf10:'Team DNF rate',
+  drv_circuit_rank:'Driver at this circuit', drv_circuit_n:'Starts at this circuit', drv_races:'Career starts',
+  drv_standing:'Driver standing', cons_standing:'Team standing', drv_season_pts_share:'Driver season points share', cons_season_pts_share:'Team season points share',
+  grid_vs_teammate:'Grid vs teammate', grid_gap_to_pole_places:'Places behind pole', quali_to_grid_change:'Grid penalty',
+  course_length:'Circuit length', turns:'Corners', is_sprint:'Sprint weekend', n_drivers:'Field size', pit_lane_start:'Pit-lane start' };
+const label = f => LABEL[f] || f.replace(/_/g,' ');
+const SYS = { baseline_grid:'Baseline: starting-grid order', baseline_form:'Baseline: recent driver form', ranker:'LightGBM LambdaRank', regressor:'LightGBM regression' };
+const STG = { post_qualifying:'Post-qualifying', pre_weekend:'Pre-weekend' };
+const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error((await r.json().catch(()=>({}))).detail || r.statusText); return r.json(); };
+const chips = fs => fs.map(f => `<span class="chip ${f.benefit>=0?'up':'down'}" title="value ${f.value ?? 'n/a'}">${f.benefit>=0?'+':'−'} ${esc(label(f.feature))}</span>`).join('');
+const tabs = (el, items, current, onpick) => {
+  el.innerHTML = items.map(([k, t, dis]) => `<button class="tab ${k===current?'on':''}" data-k="${k}" ${dis?'disabled title="Not available yet"':''}>${t}</button>`).join(' ');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => onpick(b.dataset.k));
+};
+
+/* ---------- next race ---------- */
+let UP, upStage;
+async function loadNext() {
+  try { UP = await get('/api/upcoming'); } catch (e) { return; }  // no upcoming race: section stays hidden
+  upStage = UP.stages.post_qualifying.available ? 'post_qualifying' : 'pre_weekend';
+  $('#next').hidden = false;
+  renderNext();
+}
+function renderNext() {
+  const st = UP.stages[upStage];
+  $('#nexttitle').textContent = `Next race · ${UP.season} ${UP.grand_prix} · round ${UP.round} · ${UP.date}`;
+  tabs($('#nexttabs'), [['pre_weekend','Pre-weekend'], ['post_qualifying','Post-qualifying', !UP.stages.post_qualifying.available]], upStage, k => { upStage = k; renderNext(); });
+  $('#nextbanner').innerHTML = (!UP.stages.post_qualifying.available
+    ? `<div class="banner">${esc(UP.stages.post_qualifying.reason)} Showing the pre-weekend prediction (history only); the post-qualifying prediction appears once the data is refreshed.</div>` : '');
+  const hasGrid = st.drivers.some(d => d.grid !== null);
+  $('#nexttbl').innerHTML = `<tr><th>Pred.</th><th>Driver</th><th>Team</th>${hasGrid?'<th class="num">Grid</th>':''}<th class="num">Likely range</th><th>Key factors</th><th>Notes</th></tr>` +
+    st.drivers.map(d => `<tr><td class="pos">P${d.pred_rank}</td><td>${esc(d.driver)}</td><td>${esc(d.constructor)}</td>${hasGrid?`<td class="num">${d.grid ?? '–'}</td>`:''}<td class="num">${d.p10 ? `P${d.p10}–P${d.p90}` : '–'}</td><td class="wrap">${chips(d.factors)}</td><td class="warn wrap">${d.history_note ? '⚠ ' + esc(d.history_note) : ''}</td></tr>`).join('');
+  $('#nextnote').textContent = `Driver line-up source: ${UP.driver_source}. History through ${UP.data_through}. Model: ${st.model === 'ranker' ? 'LightGBM LambdaRank' : 'LightGBM regression'}. Ranges are measured on past out-of-sample races, not a model probability.`;
+}
+
+/* ---------- race review ---------- */
+async function loadReview() {
+  const races = await get('/api/races');
+  const sel = $('#race');
+  sel.innerHTML = races.map(r => `<option value="${esc(r.race_id)}">${r.season} R${String(r.round).padStart(2,'0')} · ${esc(r.grand_prix)}</option>`).join('');
+  sel.onchange = () => showRace(sel.value);
+  $('#review').hidden = false;
+  showRace(sel.value);
+}
+async function showRace(id) {
+  const p = await get('/api/predictions/' + encodeURIComponent(id));
+  $('#racetitle').textContent = `Race review · ${p.season} ${p.grand_prix}`;
+  const m = p.metrics;
+  $('#racekpis').innerHTML = ['post_qualifying','pre_weekend'].map(s =>
+    `<div class="kpi"><small>${STG[s]} · rank correlation</small><b>${m[s].spearman.toFixed(2)}</b><small>avg position error ${m[s].mean_abs_position_error.toFixed(1)} · podium overlap ${Math.round(m[s].podium_overlap*3)}/3</small></div>`).join('');
+  $('#tbl').innerHTML = '<tr><th>Pred.</th><th>Driver</th><th>Team</th><th class="num">Grid</th><th class="num">Pre-weekend</th><th class="num">Likely range</th><th class="num">Actual</th><th class="num">Error</th><th>Key factors</th></tr>' +
+    p.drivers.map(d => {
+      const err = d.actual_rank - d.post_qualifying_rank, cls = err === 0 ? 'flat' : err < 0 ? 'up' : 'down';
+      return `<tr><td class="pos">P${d.post_qualifying_rank}</td><td>${esc(d.driver)}</td><td>${esc(d.constructor)}</td><td class="num">${d.grid}</td><td class="num">P${d.pre_weekend_rank}</td><td class="num">${d.post_qualifying_p10 ? `P${d.post_qualifying_p10}–P${d.post_qualifying_p90}` : '–'}</td><td class="num">P${d.actual_rank}</td><td class="num ${cls}">${err>0?'+':''}${err}</td><td class="wrap">${chips(d.factors)}</td></tr>`;
+    }).join('');
+}
+
+/* ---------- model metrics ---------- */
+let M, mStage = 'post_qualifying';
+async function loadModel() {
+  M = await get('/api/model/metrics');
+  $('#model').hidden = false;
+  renderModel();
+}
+const f3 = x => x.toFixed(3), pct = x => (x*100).toFixed(1) + '%';
+const sgn = (x, d=3) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d);
+async function renderModel() {
+  tabs($('#mtabs'), [['post_qualifying','Post-qualifying'], ['pre_weekend','Pre-weekend']], mStage, k => { mStage = k; renderModel(); });
+  const res = M.results[mStage], sel = M.selected_models[mStage], n = res[sel].overall.n_races;
+  const ts = M.test_seasons;
+  $('#msummary').textContent = `Rolling-season validation: for each test season ${ts[0]}–${ts.at(-1)}, models are trained only on 2014 up to the season before, then predict that season (${n} races). Data through ${M.data_through}. Target: ${M.target}.`;
+
+  const cols = [['spearman','Rank corr.',f3],['kendall_tau','Kendall τ',f3],['mean_abs_position_error','Avg position error',x=>x.toFixed(2)],
+    ['podium_overlap','Podium overlap (of 3)',x=>(x*3).toFixed(2)],['top5_overlap','Top-5 overlap (of 5)',x=>(x*5).toFixed(2)],
+    ['exact_position_accuracy','Exact position',pct],['winner_correct','Winner correct',pct]];
+  const systems = Object.keys(res).filter(k => !k.startsWith('_') && (k.startsWith('baseline') || k === sel));
+  $('#mtbl').innerHTML = `<tr><th>System</th>${cols.map(c=>`<th class="num">${c[1]}</th>`).join('')}</tr>` +
+    systems.map(k => `<tr class="${k===sel?'best':''}"><td>${SYS[k]||k}${k===sel?' (selected)':''}</td>${cols.map(c=>`<td class="num">${c[2](res[k].overall[c[0]])}</td>`).join('')}</tr>`).join('');
+
+  const v = M.vs_baseline[mStage];
+  const vrows = [['spearman','Rank correlation'],['mean_abs_position_error','Avg position error (places)'],['podium_overlap','Podium overlap'],['winner_correct','Winner correct']];
+  $('#vtbl').innerHTML = '<tr><th>Metric</th><th class="num">Model − baseline</th><th class="num">95% interval</th><th class="num">Races model better / worse</th><th>Verdict</th></tr>' +
+    vrows.map(([k, name]) => { const x = v[k];
+      const cls = x.verdict === 'clearly better' ? 'up' : x.verdict === 'clearly worse' ? 'down' : 'flat';
+      return `<tr><td>${name}${x.higher_is_better ? '' : ' · lower is better'}</td><td class="num">${sgn(x.mean_diff)}</td><td class="num">${sgn(x.ci95[0])} to ${sgn(x.ci95[1])}</td><td class="num">${(x.races_model_better*100).toFixed(0)}% / ${(x.races_model_worse*100).toFixed(0)}%</td><td class="${cls}">${x.verdict}</td></tr>`; }).join('');
+  $('#vnote').textContent = `Compared with: ${SYS[v.baseline].replace('Baseline: ','')}. Differences are computed race by race on the same ${v.n_races} races, then bootstrapped. "No clear difference" means the 95% interval includes zero: the data cannot tell the two apart.`;
+
+  const seasons = Object.keys(res[sel].by_season);
+  const shade = x => `background:rgba(225,6,0,${Math.max(0, Math.min(.45, (x - .35) * 1.0)).toFixed(2)})`;
+  $('#stbl').innerHTML = `<tr><th>System</th>${seasons.map(y=>`<th class="num">${y} (${res[sel].by_season[y].n_races})</th>`).join('')}<th class="num">All</th></tr>` +
+    systems.map(k => `<tr class="${k===sel?'best':''}"><td>${SYS[k]||k}</td>${seasons.map(y=>{const x=res[k].by_season[y].spearman;return `<td class="num"><span class="cell" style="${shade(x)}">${f3(x)}</span></td>`;}).join('')}<td class="num"><b>${f3(res[k].overall.spearman)}</b></td></tr>`).join('');
+
+  const [cal, imp] = await Promise.all([get('/api/model/calibration?stage=' + mStage), get('/api/model/feature-importance?stage=' + mStage)]);
+  $('#ctbl').innerHTML = '<tr><th>Predicted</th>' + cal.map(c => `<th class="num">P${c.predicted_position}</th>`).join('') + '</tr>' +
+    '<tr><td>Mean actual finish</td>' + cal.map(c => `<td class="num">${c.mean.toFixed(1)}</td>`).join('') + '</tr>' +
+    '<tr><td>80% range</td>' + cal.map(c => `<td class="num">${c.p10}–${c.p90}</td>`).join('') + '</tr>' +
+    '<tr><td>Samples</td>' + cal.map(c => `<td class="num flat">${c.n}</td>`).join('') + '</tr>';
+  const top = Object.entries(imp).slice(0, 10), mx = top[0][1];
+  $('#imp').innerHTML = top.map(([f, x]) => `<div>${esc(label(f))}</div><div><div class="bar" style="width:${(x/mx*100).toFixed(0)}%"></div></div><div class="sub">${(x*100).toFixed(1)}%</div>`).join('');
+}
+
+(async () => {
+  try { await Promise.all([loadNext(), loadReview(), loadModel()]); }
+  catch (e) { $('#err').textContent = 'Could not load data: ' + e.message; }
+})();
+</script>
+</body>
+</html>

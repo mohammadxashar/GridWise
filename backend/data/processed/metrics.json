@@ -1,0 +1,904 @@
+{
+  "target": "final race finishing position (1..N; retirements ranked after finishers by laps completed)",
+  "validation": "rolling seasons; train on seasons [2014, Y-1], test on Y",
+  "test_seasons": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "results": {
+    "post_qualifying": {
+      "baseline_form": {
+        "overall": {
+          "spearman": 0.5802,
+          "kendall_tau": 0.4433,
+          "mean_abs_position_error": 3.9192,
+          "podium_overlap": 0.513,
+          "top5_overlap": 0.6765,
+          "exact_position_accuracy": 0.1152,
+          "winner_correct": 0.4,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.515,
+            "kendall_tau": 0.3983,
+            "mean_abs_position_error": 4.0919,
+            "podium_overlap": 0.5606,
+            "top5_overlap": 0.6273,
+            "exact_position_accuracy": 0.1253,
+            "winner_correct": 0.5,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.5634,
+            "kendall_tau": 0.4297,
+            "mean_abs_position_error": 3.9318,
+            "podium_overlap": 0.5455,
+            "top5_overlap": 0.6273,
+            "exact_position_accuracy": 0.1467,
+            "winner_correct": 0.8636,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.6492,
+            "kendall_tau": 0.4947,
+            "mean_abs_position_error": 3.5681,
+            "podium_overlap": 0.4722,
+            "top5_overlap": 0.7417,
+            "exact_position_accuracy": 0.1084,
+            "winner_correct": 0.2083,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.5057,
+            "kendall_tau": 0.3751,
+            "mean_abs_position_error": 4.2689,
+            "podium_overlap": 0.5972,
+            "top5_overlap": 0.7083,
+            "exact_position_accuracy": 0.0988,
+            "winner_correct": 0.2917,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.6642,
+            "kendall_tau": 0.5166,
+            "mean_abs_position_error": 3.7433,
+            "podium_overlap": 0.3913,
+            "top5_overlap": 0.6696,
+            "exact_position_accuracy": 0.0994,
+            "winner_correct": 0.1739,
+            "n_races": 23
+          }
+        }
+      },
+      "baseline_grid": {
+        "overall": {
+          "spearman": 0.6364,
+          "kendall_tau": 0.5104,
+          "mean_abs_position_error": 3.4167,
+          "podium_overlap": 0.6609,
+          "top5_overlap": 0.7409,
+          "exact_position_accuracy": 0.1521,
+          "winner_correct": 0.5739,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.5246,
+            "kendall_tau": 0.4164,
+            "mean_abs_position_error": 3.9298,
+            "podium_overlap": 0.6364,
+            "top5_overlap": 0.6909,
+            "exact_position_accuracy": 0.1283,
+            "winner_correct": 0.4545,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.5949,
+            "kendall_tau": 0.4675,
+            "mean_abs_position_error": 3.6873,
+            "podium_overlap": 0.6515,
+            "top5_overlap": 0.6727,
+            "exact_position_accuracy": 0.1419,
+            "winner_correct": 0.6364,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.7324,
+            "kendall_tau": 0.5953,
+            "mean_abs_position_error": 2.8576,
+            "podium_overlap": 0.6667,
+            "top5_overlap": 0.8,
+            "exact_position_accuracy": 0.1525,
+            "winner_correct": 0.4583,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.6466,
+            "kendall_tau": 0.5083,
+            "mean_abs_position_error": 3.3412,
+            "podium_overlap": 0.75,
+            "top5_overlap": 0.8,
+            "exact_position_accuracy": 0.1769,
+            "winner_correct": 0.6667,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.6722,
+            "kendall_tau": 0.5548,
+            "mean_abs_position_error": 3.3292,
+            "podium_overlap": 0.5942,
+            "top5_overlap": 0.7304,
+            "exact_position_accuracy": 0.1586,
+            "winner_correct": 0.6522,
+            "n_races": 23
+          }
+        }
+      },
+      "ranker": {
+        "overall": {
+          "spearman": 0.6751,
+          "kendall_tau": 0.5474,
+          "mean_abs_position_error": 3.2777,
+          "podium_overlap": 0.6522,
+          "top5_overlap": 0.7426,
+          "exact_position_accuracy": 0.1435,
+          "winner_correct": 0.5391,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.5934,
+            "kendall_tau": 0.4823,
+            "mean_abs_position_error": 3.6505,
+            "podium_overlap": 0.6515,
+            "top5_overlap": 0.7273,
+            "exact_position_accuracy": 0.121,
+            "winner_correct": 0.2727,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.6577,
+            "kendall_tau": 0.5278,
+            "mean_abs_position_error": 3.3208,
+            "podium_overlap": 0.6364,
+            "top5_overlap": 0.6727,
+            "exact_position_accuracy": 0.1465,
+            "winner_correct": 0.7273,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.7374,
+            "kendall_tau": 0.5978,
+            "mean_abs_position_error": 2.9616,
+            "podium_overlap": 0.6111,
+            "top5_overlap": 0.7833,
+            "exact_position_accuracy": 0.1302,
+            "winner_correct": 0.3333,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.6572,
+            "kendall_tau": 0.526,
+            "mean_abs_position_error": 3.3515,
+            "podium_overlap": 0.7083,
+            "top5_overlap": 0.8,
+            "exact_position_accuracy": 0.1495,
+            "winner_correct": 0.6667,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.7237,
+            "kendall_tau": 0.5981,
+            "mean_abs_position_error": 3.1329,
+            "podium_overlap": 0.6522,
+            "top5_overlap": 0.7217,
+            "exact_position_accuracy": 0.1701,
+            "winner_correct": 0.6957,
+            "n_races": 23
+          }
+        }
+      },
+      "regressor": {
+        "overall": {
+          "spearman": 0.6711,
+          "kendall_tau": 0.5398,
+          "mean_abs_position_error": 3.3125,
+          "podium_overlap": 0.629,
+          "top5_overlap": 0.7409,
+          "exact_position_accuracy": 0.1363,
+          "winner_correct": 0.4435,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.5882,
+            "kendall_tau": 0.4671,
+            "mean_abs_position_error": 3.654,
+            "podium_overlap": 0.6212,
+            "top5_overlap": 0.7545,
+            "exact_position_accuracy": 0.1366,
+            "winner_correct": 0.2273,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.6517,
+            "kendall_tau": 0.5167,
+            "mean_abs_position_error": 3.4292,
+            "podium_overlap": 0.6061,
+            "top5_overlap": 0.6909,
+            "exact_position_accuracy": 0.1245,
+            "winner_correct": 0.5909,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.7116,
+            "kendall_tau": 0.5664,
+            "mean_abs_position_error": 3.1181,
+            "podium_overlap": 0.5417,
+            "top5_overlap": 0.725,
+            "exact_position_accuracy": 0.1318,
+            "winner_correct": 0.3333,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.6612,
+            "kendall_tau": 0.5338,
+            "mean_abs_position_error": 3.2583,
+            "podium_overlap": 0.75,
+            "top5_overlap": 0.8,
+            "exact_position_accuracy": 0.1748,
+            "winner_correct": 0.6667,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.7371,
+            "kendall_tau": 0.61,
+            "mean_abs_position_error": 3.1334,
+            "podium_overlap": 0.6232,
+            "top5_overlap": 0.7304,
+            "exact_position_accuracy": 0.1117,
+            "winner_correct": 0.3913,
+            "n_races": 23
+          }
+        }
+      },
+      "_selected_model": "ranker"
+    },
+    "pre_weekend": {
+      "baseline_form": {
+        "overall": {
+          "spearman": 0.5802,
+          "kendall_tau": 0.4433,
+          "mean_abs_position_error": 3.9192,
+          "podium_overlap": 0.513,
+          "top5_overlap": 0.6765,
+          "exact_position_accuracy": 0.1152,
+          "winner_correct": 0.4,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.515,
+            "kendall_tau": 0.3983,
+            "mean_abs_position_error": 4.0919,
+            "podium_overlap": 0.5606,
+            "top5_overlap": 0.6273,
+            "exact_position_accuracy": 0.1253,
+            "winner_correct": 0.5,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.5634,
+            "kendall_tau": 0.4297,
+            "mean_abs_position_error": 3.9318,
+            "podium_overlap": 0.5455,
+            "top5_overlap": 0.6273,
+            "exact_position_accuracy": 0.1467,
+            "winner_correct": 0.8636,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.6492,
+            "kendall_tau": 0.4947,
+            "mean_abs_position_error": 3.5681,
+            "podium_overlap": 0.4722,
+            "top5_overlap": 0.7417,
+            "exact_position_accuracy": 0.1084,
+            "winner_correct": 0.2083,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.5057,
+            "kendall_tau": 0.3751,
+            "mean_abs_position_error": 4.2689,
+            "podium_overlap": 0.5972,
+            "top5_overlap": 0.7083,
+            "exact_position_accuracy": 0.0988,
+            "winner_correct": 0.2917,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.6642,
+            "kendall_tau": 0.5166,
+            "mean_abs_position_error": 3.7433,
+            "podium_overlap": 0.3913,
+            "top5_overlap": 0.6696,
+            "exact_position_accuracy": 0.0994,
+            "winner_correct": 0.1739,
+            "n_races": 23
+          }
+        }
+      },
+      "ranker": {
+        "overall": {
+          "spearman": 0.6137,
+          "kendall_tau": 0.4708,
+          "mean_abs_position_error": 3.7372,
+          "podium_overlap": 0.5275,
+          "top5_overlap": 0.6974,
+          "exact_position_accuracy": 0.1082,
+          "winner_correct": 0.3304,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.5578,
+            "kendall_tau": 0.4321,
+            "mean_abs_position_error": 3.9394,
+            "podium_overlap": 0.5152,
+            "top5_overlap": 0.7273,
+            "exact_position_accuracy": 0.0843,
+            "winner_correct": 0.3182,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.6113,
+            "kendall_tau": 0.4628,
+            "mean_abs_position_error": 3.734,
+            "podium_overlap": 0.5,
+            "top5_overlap": 0.6182,
+            "exact_position_accuracy": 0.1238,
+            "winner_correct": 0.6364,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.6577,
+            "kendall_tau": 0.504,
+            "mean_abs_position_error": 3.5336,
+            "podium_overlap": 0.5278,
+            "top5_overlap": 0.7083,
+            "exact_position_accuracy": 0.1109,
+            "winner_correct": 0.25,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.5473,
+            "kendall_tau": 0.4081,
+            "mean_abs_position_error": 4.05,
+            "podium_overlap": 0.5694,
+            "top5_overlap": 0.75,
+            "exact_position_accuracy": 0.0987,
+            "winner_correct": 0.125,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.6929,
+            "kendall_tau": 0.5463,
+            "mean_abs_position_error": 3.4327,
+            "podium_overlap": 0.5217,
+            "top5_overlap": 0.6783,
+            "exact_position_accuracy": 0.1235,
+            "winner_correct": 0.3478,
+            "n_races": 23
+          }
+        }
+      },
+      "regressor": {
+        "overall": {
+          "spearman": 0.6144,
+          "kendall_tau": 0.4687,
+          "mean_abs_position_error": 3.753,
+          "podium_overlap": 0.5275,
+          "top5_overlap": 0.7009,
+          "exact_position_accuracy": 0.1125,
+          "winner_correct": 0.3913,
+          "n_races": 115
+        },
+        "by_season": {
+          "2022": {
+            "spearman": 0.5561,
+            "kendall_tau": 0.4187,
+            "mean_abs_position_error": 3.9576,
+            "podium_overlap": 0.5758,
+            "top5_overlap": 0.7455,
+            "exact_position_accuracy": 0.1164,
+            "winner_correct": 0.4545,
+            "n_races": 22
+          },
+          "2023": {
+            "spearman": 0.6275,
+            "kendall_tau": 0.4822,
+            "mean_abs_position_error": 3.577,
+            "podium_overlap": 0.5758,
+            "top5_overlap": 0.6545,
+            "exact_position_accuracy": 0.1516,
+            "winner_correct": 0.7727,
+            "n_races": 22
+          },
+          "2024": {
+            "spearman": 0.628,
+            "kendall_tau": 0.474,
+            "mean_abs_position_error": 3.7157,
+            "podium_overlap": 0.3889,
+            "top5_overlap": 0.6333,
+            "exact_position_accuracy": 0.0921,
+            "winner_correct": 0.2917,
+            "n_races": 24
+          },
+          "2025": {
+            "spearman": 0.5705,
+            "kendall_tau": 0.4292,
+            "mean_abs_position_error": 3.973,
+            "podium_overlap": 0.5972,
+            "top5_overlap": 0.7583,
+            "exact_position_accuracy": 0.1114,
+            "winner_correct": 0.2083,
+            "n_races": 24
+          },
+          "2026": {
+            "spearman": 0.6893,
+            "kendall_tau": 0.5393,
+            "mean_abs_position_error": 3.5348,
+            "podium_overlap": 0.5072,
+            "top5_overlap": 0.713,
+            "exact_position_accuracy": 0.0937,
+            "winner_correct": 0.2609,
+            "n_races": 23
+          }
+        }
+      },
+      "_selected_model": "regressor"
+    }
+  },
+  "data_through": "2026-12-06",
+  "n_race_rows": 7362,
+  "rank_intervals": {
+    "pre_weekend": {
+      "1": {
+        "p10": 1,
+        "p90": 10,
+        "mean": 4.62,
+        "n": 230
+      },
+      "2": {
+        "p10": 1,
+        "p90": 10,
+        "mean": 4.72,
+        "n": 345
+      },
+      "3": {
+        "p10": 1,
+        "p90": 16,
+        "mean": 5.44,
+        "n": 345
+      },
+      "4": {
+        "p10": 1,
+        "p90": 17,
+        "mean": 5.87,
+        "n": 345
+      },
+      "5": {
+        "p10": 2,
+        "p90": 18,
+        "mean": 6.85,
+        "n": 345
+      },
+      "6": {
+        "p10": 2,
+        "p90": 18,
+        "mean": 7.37,
+        "n": 345
+      },
+      "7": {
+        "p10": 2,
+        "p90": 17,
+        "mean": 8.19,
+        "n": 345
+      },
+      "8": {
+        "p10": 3,
+        "p90": 18,
+        "mean": 9.29,
+        "n": 345
+      },
+      "9": {
+        "p10": 5,
+        "p90": 18,
+        "mean": 10.71,
+        "n": 345
+      },
+      "10": {
+        "p10": 6,
+        "p90": 18,
+        "mean": 11.62,
+        "n": 345
+      },
+      "11": {
+        "p10": 6,
+        "p90": 19,
+        "mean": 11.84,
+        "n": 345
+      },
+      "12": {
+        "p10": 6,
+        "p90": 19,
+        "mean": 12.3,
+        "n": 345
+      },
+      "13": {
+        "p10": 7,
+        "p90": 19,
+        "mean": 12.68,
+        "n": 345
+      },
+      "14": {
+        "p10": 8,
+        "p90": 19,
+        "mean": 13.22,
+        "n": 345
+      },
+      "15": {
+        "p10": 8,
+        "p90": 19,
+        "mean": 13.46,
+        "n": 345
+      },
+      "16": {
+        "p10": 9,
+        "p90": 19,
+        "mean": 13.71,
+        "n": 345
+      },
+      "17": {
+        "p10": 9,
+        "p90": 19,
+        "mean": 14.11,
+        "n": 345
+      },
+      "18": {
+        "p10": 10,
+        "p90": 19,
+        "mean": 14.32,
+        "n": 342
+      },
+      "19": {
+        "p10": 10,
+        "p90": 20,
+        "mean": 15.05,
+        "n": 329
+      },
+      "20": {
+        "p10": 10,
+        "p90": 20,
+        "mean": 15.4,
+        "n": 235
+      },
+      "21": {
+        "p10": 12,
+        "p90": 20,
+        "mean": 16.52,
+        "n": 141
+      },
+      "22": {
+        "p10": 14,
+        "p90": 21,
+        "mean": 17.74,
+        "n": 39
+      }
+    },
+    "post_qualifying": {
+      "1": {
+        "p10": 1,
+        "p90": 9,
+        "mean": 3.97,
+        "n": 230
+      },
+      "2": {
+        "p10": 1,
+        "p90": 10,
+        "mean": 4.33,
+        "n": 345
+      },
+      "3": {
+        "p10": 1,
+        "p90": 15,
+        "mean": 5.14,
+        "n": 345
+      },
+      "4": {
+        "p10": 2,
+        "p90": 13,
+        "mean": 5.62,
+        "n": 345
+      },
+      "5": {
+        "p10": 2,
+        "p90": 15,
+        "mean": 6.37,
+        "n": 345
+      },
+      "6": {
+        "p10": 3,
+        "p90": 17,
+        "mean": 7.24,
+        "n": 345
+      },
+      "7": {
+        "p10": 3,
+        "p90": 18,
+        "mean": 8.24,
+        "n": 345
+      },
+      "8": {
+        "p10": 4,
+        "p90": 18,
+        "mean": 9.33,
+        "n": 345
+      },
+      "9": {
+        "p10": 5,
+        "p90": 18,
+        "mean": 10.23,
+        "n": 345
+      },
+      "10": {
+        "p10": 6,
+        "p90": 18,
+        "mean": 11.19,
+        "n": 345
+      },
+      "11": {
+        "p10": 7,
+        "p90": 18,
+        "mean": 11.72,
+        "n": 345
+      },
+      "12": {
+        "p10": 8,
+        "p90": 18,
+        "mean": 12.19,
+        "n": 345
+      },
+      "13": {
+        "p10": 8,
+        "p90": 18,
+        "mean": 12.48,
+        "n": 345
+      },
+      "14": {
+        "p10": 9,
+        "p90": 19,
+        "mean": 13.1,
+        "n": 345
+      },
+      "15": {
+        "p10": 9,
+        "p90": 19,
+        "mean": 13.67,
+        "n": 345
+      },
+      "16": {
+        "p10": 10,
+        "p90": 19,
+        "mean": 14.43,
+        "n": 345
+      },
+      "17": {
+        "p10": 10,
+        "p90": 19,
+        "mean": 14.77,
+        "n": 345
+      },
+      "18": {
+        "p10": 11,
+        "p90": 19,
+        "mean": 15.1,
+        "n": 342
+      },
+      "19": {
+        "p10": 12,
+        "p90": 19,
+        "mean": 15.59,
+        "n": 329
+      },
+      "20": {
+        "p10": 12,
+        "p90": 20,
+        "mean": 16.06,
+        "n": 235
+      },
+      "21": {
+        "p10": 13,
+        "p90": 20,
+        "mean": 16.89,
+        "n": 141
+      },
+      "22": {
+        "p10": 14,
+        "p90": 21,
+        "mean": 18.03,
+        "n": 39
+      }
+    }
+  },
+  "feature_importance": {
+    "pre_weekend": {
+      "cons_grid5": 0.1617,
+      "cons_rank5_rel": 0.153,
+      "cons_grid5_rel": 0.1511,
+      "drv_pts5": 0.0944,
+      "drv_season_pts_share": 0.0817,
+      "cons_season_pts_share": 0.0643,
+      "drv_grid5_rel": 0.0513,
+      "drv_grid5": 0.0374,
+      "drv_circuit_rank": 0.0266,
+      "drv_rank5_rel": 0.0226,
+      "drv_races": 0.0223,
+      "drv_gain10": 0.0216,
+      "drv_standing": 0.0208,
+      "cons_rank5": 0.0185,
+      "cons_standing": 0.0177,
+      "course_length": 0.0137,
+      "drv_rank5": 0.0119,
+      "turns": 0.0104,
+      "drv_circuit_n": 0.0058,
+      "cons_dnf10": 0.0056,
+      "drv_dnf10": 0.0046,
+      "n_drivers": 0.0023,
+      "is_sprint": 0.0007
+    },
+    "post_qualifying": {
+      "quali_pos": 0.253,
+      "grid_rank": 0.1267,
+      "grid": 0.1123,
+      "drv_pts5": 0.0889,
+      "grid_gap_to_pole_places": 0.0591,
+      "qbest_gap_pct": 0.0369,
+      "drv_season_pts_share": 0.0346,
+      "drv_circuit_rank": 0.0215,
+      "cons_grid5_rel": 0.0214,
+      "cons_grid5": 0.0194,
+      "drv_rank5": 0.0183,
+      "q1_gap_pct": 0.0181,
+      "fp_best_gap_pct": 0.0165,
+      "drv_grid5_rel": 0.0163,
+      "drv_gain10": 0.0162,
+      "drv_rank5_rel": 0.0162,
+      "drv_races": 0.0154,
+      "cons_season_pts_share": 0.0148,
+      "cons_rank5_rel": 0.0122,
+      "cons_rank5": 0.0117,
+      "drv_grid5": 0.0116,
+      "fp_best_rank": 0.0104,
+      "grid_vs_teammate": 0.0081,
+      "course_length": 0.0074,
+      "turns": 0.0068,
+      "cons_dnf10": 0.0066,
+      "drv_circuit_n": 0.0063,
+      "drv_standing": 0.0055,
+      "cons_standing": 0.002,
+      "drv_dnf10": 0.0018,
+      "quali_to_grid_change": 0.0018,
+      "is_sprint": 0.0012,
+      "n_drivers": 0.001,
+      "pit_lane_start": 0.0
+    }
+  },
+  "selected_models": {
+    "pre_weekend": "regressor",
+    "post_qualifying": "ranker"
+  },
+  "vs_baseline": {
+    "pre_weekend": {
+      "baseline": "baseline_form",
+      "n_races": 115,
+      "spearman": {
+        "mean_diff": 0.0342,
+        "ci95": [
+          0.0143,
+          0.0555
+        ],
+        "races_model_better": 0.635,
+        "races_model_worse": 0.365,
+        "higher_is_better": true,
+        "verdict": "clearly better"
+      },
+      "mean_abs_position_error": {
+        "mean_diff": -0.1662,
+        "ci95": [
+          -0.2792,
+          -0.0499
+        ],
+        "races_model_better": 0.574,
+        "races_model_worse": 0.357,
+        "higher_is_better": false,
+        "verdict": "clearly better"
+      },
+      "podium_overlap": {
+        "mean_diff": 0.0145,
+        "ci95": [
+          -0.0377,
+          0.0696
+        ],
+        "races_model_better": 0.252,
+        "races_model_worse": 0.252,
+        "higher_is_better": true,
+        "verdict": "no clear difference"
+      },
+      "winner_correct": {
+        "mean_diff": -0.0087,
+        "ci95": [
+          -0.113,
+          0.0957
+        ],
+        "races_model_better": 0.157,
+        "races_model_worse": 0.165,
+        "higher_is_better": true,
+        "verdict": "no clear difference"
+      }
+    },
+    "post_qualifying": {
+      "baseline": "baseline_grid",
+      "n_races": 115,
+      "spearman": {
+        "mean_diff": 0.0387,
+        "ci95": [
+          0.0174,
+          0.0612
+        ],
+        "races_model_better": 0.574,
+        "races_model_worse": 0.426,
+        "higher_is_better": true,
+        "verdict": "clearly better"
+      },
+      "mean_abs_position_error": {
+        "mean_diff": -0.1389,
+        "ci95": [
+          -0.2797,
+          0.003
+        ],
+        "races_model_better": 0.522,
+        "races_model_worse": 0.426,
+        "higher_is_better": false,
+        "verdict": "no clear difference"
+      },
+      "podium_overlap": {
+        "mean_diff": -0.0087,
+        "ci95": [
+          -0.0435,
+          0.0261
+        ],
+        "races_model_better": 0.157,
+        "races_model_worse": 0.183,
+        "higher_is_better": true,
+        "verdict": "no clear difference"
+      },
+      "winner_correct": {
+        "mean_diff": -0.0348,
+        "ci95": [
+          -0.113,
+          0.0435
+        ],
+        "races_model_better": 0.078,
+        "races_model_worse": 0.113,
+        "higher_is_better": true,
+        "verdict": "no clear difference"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+fastapi==0.168.1
+uvicorn==0.57.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+pyarrow==26.0.1
+lightgbm==4.7.0
+scikit-learn==1.8.0
+PyYAML==6.0.5
+pytest==9.2.0
+httpx==0.29.0

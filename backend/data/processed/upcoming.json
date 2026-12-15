@@ -1,0 +1,619 @@
+{
+  "race": {
+    "race_id": "2027-01",
+    "season": 2027,
+    "round": 1,
+    "grand_prix": "bahrain",
+    "circuit_id": "bahrain",
+    "date": "2027-03-14",
+    "has_grid": false,
+    "driver_source": "entry list"
+  },
+  "stages": {
+    "pre_weekend": {
+      "available": true,
+      "model": "regressor",
+      "drivers": [
+        {
+          "driver_id": "george-russell",
+          "constructor_id": "mercedes",
+          "pred_rank": 1,
+          "grid": null,
+          "p10": 1,
+          "p90": 10,
+          "factors": [
+            {
+              "feature": "drv_grid5_rel",
+              "value": -8.5227,
+              "benefit": 0.0742
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 3.1,
+              "benefit": 0.0652
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": -8.5,
+              "benefit": 0.0516
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "lando-norris",
+          "constructor_id": "mclaren",
+          "pred_rank": 2,
+          "grid": null,
+          "p10": 1,
+          "p90": 10,
+          "factors": [
+            {
+              "feature": "drv_grid5_rel",
+              "value": -7.5227,
+              "benefit": 0.0668
+            },
+            {
+              "feature": "cons_rank5_rel",
+              "value": -6.8364,
+              "benefit": 0.0655
+            },
+            {
+              "feature": "drv_pts5",
+              "value": 14.6,
+              "benefit": 0.0569
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "kimi-antonelli",
+          "constructor_id": "mercedes",
+          "pred_rank": 3,
+          "grid": null,
+          "p10": 1,
+          "p90": 16,
+          "factors": [
+            {
+              "feature": "cons_grid5",
+              "value": 3.1,
+              "benefit": 0.065
+            },
+            {
+              "feature": "drv_grid5_rel",
+              "value": -8.3227,
+              "benefit": 0.063
+            },
+            {
+              "feature": "cons_rank5_rel",
+              "value": -7.2364,
+              "benefit": 0.0555
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "oscar-piastri",
+          "constructor_id": "mclaren",
+          "pred_rank": 4,
+          "grid": null,
+          "p10": 1,
+          "p90": 17,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": -6.8364,
+              "benefit": 0.0724
+            },
+            {
+              "feature": "drv_pts5",
+              "value": 11.2,
+              "benefit": 0.0485
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 6.8,
+              "benefit": 0.0439
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "lewis-hamilton",
+          "constructor_id": "ferrari",
+          "pred_rank": 5,
+          "grid": null,
+          "p10": 2,
+          "p90": 18,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": -4.7364,
+              "benefit": 0.0537
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": -2.7,
+              "benefit": 0.039
+            },
+            {
+              "feature": "drv_pts5",
+              "value": 8.4,
+              "benefit": 0.0344
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "isack-hadjar",
+          "constructor_id": "red-bull",
+          "pred_rank": 6,
+          "grid": null,
+          "p10": 2,
+          "p90": 18,
+          "factors": [
+            {
+              "feature": "drv_grid5_rel",
+              "value": -7.1227,
+              "benefit": 0.062
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": -5.7,
+              "benefit": 0.0514
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 5.9,
+              "benefit": 0.0455
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "max-verstappen",
+          "constructor_id": "red-bull",
+          "pred_rank": 7,
+          "grid": null,
+          "p10": 2,
+          "p90": 17,
+          "factors": [
+            {
+              "feature": "drv_pts5",
+              "value": 21.0,
+              "benefit": 0.0613
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 5.9,
+              "benefit": 0.0435
+            },
+            {
+              "feature": "drv_rank5_rel",
+              "value": -9.6977,
+              "benefit": 0.0363
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "charles-leclerc",
+          "constructor_id": "ferrari",
+          "pred_rank": 8,
+          "grid": null,
+          "p10": 3,
+          "p90": 18,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": -4.7364,
+              "benefit": 0.0475
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.035
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": -2.7,
+              "benefit": 0.0338
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "arvid-lindblad",
+          "constructor_id": "racing-bulls",
+          "pred_rank": 9,
+          "grid": null,
+          "p10": 5,
+          "p90": 18,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 2.9636,
+              "benefit": -0.0295
+            },
+            {
+              "feature": "drv_gain10",
+              "value": -2.8,
+              "benefit": 0.0291
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0216
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "pierre-gasly",
+          "constructor_id": "alpine",
+          "pred_rank": 10,
+          "grid": null,
+          "p10": 6,
+          "p90": 18,
+          "factors": [
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.025
+            },
+            {
+              "feature": "drv_gain10",
+              "value": -2.5,
+              "benefit": 0.0246
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0227
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "liam-lawson",
+          "constructor_id": "racing-bulls",
+          "pred_rank": 11,
+          "grid": null,
+          "p10": 6,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 2.9636,
+              "benefit": -0.0325
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0243
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0241
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "franco-colapinto",
+          "constructor_id": "alpine",
+          "pred_rank": 12,
+          "grid": null,
+          "p10": 6,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 0.3636,
+              "benefit": -0.0272
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0247
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0222
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "oliver-bearman",
+          "constructor_id": "haas",
+          "pred_rank": 13,
+          "grid": null,
+          "p10": 7,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 3.3636,
+              "benefit": -0.0307
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0234
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0226
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "nico-hulkenberg",
+          "constructor_id": "audi",
+          "pred_rank": 14,
+          "grid": null,
+          "p10": 8,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 1.1636,
+              "benefit": -0.0285
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0243
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0224
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "gabriel-bortoleto",
+          "constructor_id": "audi",
+          "pred_rank": 15,
+          "grid": null,
+          "p10": 8,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 1.1636,
+              "benefit": -0.0304
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.029
+            },
+            {
+              "feature": "drv_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0231
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "carlos-sainz-jr",
+          "constructor_id": "williams",
+          "pred_rank": 16,
+          "grid": null,
+          "p10": 9,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0297
+            },
+            {
+              "feature": "cons_rank5_rel",
+              "value": 2.2636,
+              "benefit": -0.0291
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": 4.1,
+              "benefit": -0.0279
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "alexander-albon",
+          "constructor_id": "williams",
+          "pred_rank": 17,
+          "grid": null,
+          "p10": 9,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "cons_grid5_rel",
+              "value": 4.1,
+              "benefit": -0.0284
+            },
+            {
+              "feature": "cons_rank5_rel",
+              "value": 2.2636,
+              "benefit": -0.0275
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0274
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "rafael-camara",
+          "constructor_id": "haas",
+          "pred_rank": 18,
+          "grid": null,
+          "p10": 10,
+          "p90": 19,
+          "factors": [
+            {
+              "feature": "drv_races",
+              "value": 4.0,
+              "benefit": -0.0315
+            },
+            {
+              "feature": "cons_rank5_rel",
+              "value": 3.3636,
+              "benefit": -0.0266
+            },
+            {
+              "feature": "cons_season_pts_share",
+              "value": 0.0,
+              "benefit": -0.0228
+            }
+          ],
+          "limited_history": true,
+          "history_note": "only 4 career starts in the data"
+        },
+        {
+          "driver_id": "sergio-perez",
+          "constructor_id": "cadillac",
+          "pred_rank": 19,
+          "grid": null,
+          "p10": 10,
+          "p90": 20,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 7.4636,
+              "benefit": -0.0561
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": 9.0,
+              "benefit": -0.0529
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 20.6,
+              "benefit": -0.0372
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "fernando-alonso",
+          "constructor_id": "aston-martin",
+          "pred_rank": 20,
+          "grid": null,
+          "p10": 10,
+          "p90": 20,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 7.3636,
+              "benefit": -0.0523
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": 6.1,
+              "benefit": -0.0467
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 17.7,
+              "benefit": -0.0384
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "lance-stroll",
+          "constructor_id": "aston-martin",
+          "pred_rank": 21,
+          "grid": null,
+          "p10": 12,
+          "p90": 20,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 7.3636,
+              "benefit": -0.0558
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": 6.1,
+              "benefit": -0.0463
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 17.7,
+              "benefit": -0.0398
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        },
+        {
+          "driver_id": "valtteri-bottas",
+          "constructor_id": "cadillac",
+          "pred_rank": 22,
+          "grid": null,
+          "p10": 14,
+          "p90": 21,
+          "factors": [
+            {
+              "feature": "cons_rank5_rel",
+              "value": 7.4636,
+              "benefit": -0.0547
+            },
+            {
+              "feature": "cons_grid5_rel",
+              "value": 9.0,
+              "benefit": -0.0535
+            },
+            {
+              "feature": "cons_grid5",
+              "value": 20.6,
+              "benefit": -0.0385
+            }
+          ],
+          "limited_history": false,
+          "history_note": null
+        }
+      ]
+    },
+    "post_qualifying": {
+      "available": false,
+      "reason": "Qualifying and the starting grid are not in the dataset yet."
+    }
+  },
+  "data_through": "2026-12-06"
+}
