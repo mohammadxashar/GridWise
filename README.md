@@ -1,84 +1,237 @@
 # GRIDWISE
+### Formula 1 Race Prediction & Motorsport Analytics
 
-Predicts the **final finishing position** of every driver in a Formula 1 race, shows how the prediction changes once practice, qualifying and the starting grid are known, and publishes its own measured accuracy next to simple baselines.
+**Predicting the final finishing positions of Formula 1 drivers using machine learning, historical race data, and explainable analytics.**
 
-The web page has three parts: the **next race** (predicted now from the entry list, upgraded automatically once qualifying and the grid are in the data), a **race review** of any past test race (predicted vs actual), and a **model metrics** section.
+<p align="left">
+  <a href="https://gridwise-tghs.onrender.com/"><strong>🚀 Live Demo</strong></a> ·
+  <a href="https://gridwise-tghs.onrender.com/docs"><strong>API Documentation</strong></a> ·
+  <a href="https://gridwise-tghs.onrender.com/api/health"><strong>Health Check</strong></a>
+</p>
 
-## What it predicts
+---
 
-For each race, a full ranking P1–PN of the drivers who started, at two stages:
+## Overview
 
-| Stage | Inputs |
+GRIDWISE is a Formula 1 predictive analytics platform that forecasts the **final finishing position of every driver in a Grand Prix**, evaluates prediction accuracy, and tracks how predictions evolve as more race-weekend information becomes available.
+
+The platform generates predictions at two stages:
+
+- **Pre-weekend:** Forecasts race outcomes using historical driver and constructor performance.
+- **Post-qualifying:** Updates predictions using practice performance, qualifying results, and the official starting grid, including penalties.
+
+GRIDWISE also provides historical race reviews, driver-level explanations, prediction uncertainty, and model performance comparisons against simple baselines.
+
+## Key Features
+
+- **Full-Grid Prediction:** Predicts the finishing order of all race starters, from P1 to PN.
+- **Two Prediction Stages:** Generates pre-weekend and post-qualifying predictions.
+- **Historical Race Analysis:** Compares predicted finishing positions against actual race results.
+- **Driver-Level Explainability:** Uses SHAP to identify the most influential factors behind individual predictions.
+- **Prediction Uncertainty:** Displays empirical finishing-position ranges based on historical out-of-sample predictions.
+- **Model Evaluation:** Reports ranking correlation, average position error, podium overlap, and winner accuracy.
+- **Baseline Comparison:** Evaluates machine learning models against historical-form and grid-order baselines.
+
+## Prediction Methodology
+
+| Prediction Stage | Information Used |
 |---|---|
-| **Pre-weekend** | History only: recent driver and team form, circuit record, season points, reliability |
-| **Post-qualifying** | The above + this weekend's practice pace, qualifying pace and the **official starting grid** (penalties included) |
+| **Pre-weekend** | Historical driver and constructor performance, recent form, circuit history, championship points, and reliability |
+| **Post-qualifying** | Historical features, current-weekend practice performance, qualifying pace, and official starting grid, including penalties |
 
-Target: classified finishers keep their official position; retirements follow, ordered by laps completed; disqualified drivers last. Drivers who did not start are excluded.
+### Prediction Target
 
-## Data
+GRIDWISE predicts the final race classification rather than qualifying positions.
 
-[f1db](https://github.com/f1db/f1db) (CC BY 4.0): race results, qualifying, practice and official starting grids, 2010 onward (loaded here through the 2026 season). Models train on 2014+ (hybrid era). The F1 live APIs (FastF1, Jolpica, OpenF1) are not used, so nothing is downloaded at runtime.
+The target follows these rules:
 
-## Method
+- Classified finishers retain their official finishing positions.
+- Retired drivers are placed after classified finishers and ordered by laps completed.
+- Disqualified drivers are placed last.
+- Drivers who did not start are excluded.
 
-- **Features** (`app/features.py`): all history features for race R use only races before R. Test: `tests/test_pipeline_logic.py` scrambles the results of race R and every later race and asserts R's features are unchanged.
-- **Models** (`app/model.py`): LightGBM LambdaRank and LightGBM regression, compared per stage; the better by overall Spearman is served. The ranker's top-weighted gain was chosen on 2019–2021 validation seasons, not the test seasons.
-- **Validation**: rolling seasons. To score season Y, train on 2014…Y−1, predict Y. Test seasons 2022–2026 (115 races). Every prediction shown in the app is one of these out-of-sample predictions.
-- **Explanations**: LightGBM exact SHAP values; the app shows each driver's top three factors for the race.
-- **Uncertainty**: the empirical 10th–90th percentile of the actual finish for each predicted position, measured on the out-of-sample predictions. Ranking scores are never presented as probabilities.
+## Data Sources
 
-## Results (115 races, 2022–2026)
+GRIDWISE uses the open-source [f1db dataset](https://github.com/f1db/f1db), distributed under the **CC BY 4.0** license.
 
-| Stage | System | Rank corr. (Spearman) | Avg position error | Podium overlap | Winner correct |
-|---|---|---|---|---|---|
-| Post-qualifying | Baseline: grid order | 0.636 | 3.42 | 0.661 | 57% |
+The dataset provides:
+
+- Grand Prix race results and classifications
+- Qualifying results
+- Practice session results
+- Official starting grids
+- Driver and constructor information
+- Historical championship data
+
+| Data Coverage | Model Training | Evaluation |
+|---|---|---|
+| 2010–2026 | 2014 onward | 2022–2026 |
+
+The platform uses preprocessed historical data and precomputed model artifacts. It does not depend on live F1 APIs or external data downloads when serving predictions.
+
+## Machine Learning Approach
+
+GRIDWISE evaluates two LightGBM-based approaches:
+
+| Model | Approach | Prediction Stage |
+|---|---|---|
+| LightGBM Regression | Predicts individual finishing positions | Pre-weekend |
+| LightGBM LambdaRank | Learns the relative ordering of drivers | Post-qualifying |
+
+Models are evaluated using chronological, season-based validation. For each evaluation season, training uses only preceding seasons to prevent future information from influencing predictions.
+
+The better-performing model for each stage is selected based on overall Spearman rank correlation.
+
+### Explainability & Uncertainty
+
+- **SHAP:** Provides driver-level explanations by identifying the three most influential prediction factors.
+- **Prediction Ranges:** Uses empirical 10th–90th percentile finishing-position ranges derived from historical out-of-sample predictions.
+- **Ranking Scores:** Model ranking scores are not interpreted or presented as probabilities.
+
+## Model Performance
+
+Evaluation covers **115 races across the 2022–2026 seasons**.
+
+| Prediction Stage | Model / Baseline | Spearman Rank Correlation | Avg. Position Error | Podium Overlap | Winner Correct |
+|---|---|---:|---:|---:|---:|
+| Post-qualifying | Grid Order Baseline | 0.636 | 3.42 | 0.661 | 57% |
 | Post-qualifying | **LambdaRank** | **0.675** | **3.28** | 0.652 | 54% |
-| Pre-weekend | Baseline: recent form | 0.580 | 3.92 | 0.513 | 40% |
+| Pre-weekend | Recent Form Baseline | 0.580 | 3.92 | 0.513 | 40% |
 | Pre-weekend | **Regression** | **0.614** | **3.75** | 0.528 | 39% |
 
-Each comparison is paired by race and bootstrapped (95% interval). Result: rank correlation improves **clearly** over its baseline at both stages (post-qualifying +0.039, interval +0.017 to +0.061; pre-weekend +0.034, +0.014 to +0.056). Pre-weekend position error also improves clearly. For post-qualifying position error, podium overlap and winner accuracy there is **no clear difference** from grid order: the model is not demonstrably better than the grid at picking the winner or podium, and with ~115 races the data cannot separate them. Exact-position accuracy is low (~14%) because races contain safety cars, strategy swings and retirements that no pre-race data predicts. Full numbers, including per-season, are in `data/processed/metrics.json` and the app.
+### Key Findings
+
+- Post-qualifying ranking correlation improves from **0.636 to 0.675** compared with grid order.
+- Pre-weekend ranking correlation improves from **0.580 to 0.614** compared with the recent-form baseline.
+- Pre-weekend average position error decreases from **3.92 to 3.75 positions**.
+- Post-qualifying podium overlap and winner accuracy do not show a clear improvement over grid order.
+
+Paired race-level comparisons with bootstrapped 95% confidence intervals show improvements in ranking correlation at both stages:
+
+| Stage | Improvement | 95% Confidence Interval |
+|---|---:|---:|
+| Post-qualifying | +0.039 | +0.017 to +0.061 |
+| Pre-weekend | +0.034 | +0.014 to +0.056 |
+
+These results indicate that the models improve the overall ordering of drivers. However, the post-qualifying model has not demonstrated a clear advantage over grid order in predicting the winner or podium.
+
+Detailed evaluation results, including per-season metrics, are available in `data/processed/metrics.json` and within the application.
 
 ## Limitations
 
-- No race-day information (weather, tyre strategy, safety cars). A first-lap collision is unpredictable by construction.
-- Regulation changes (2022, 2026) reduce the value of older history; the model has no explicit era handling.
-- Practice times are single-lap best times and are not fuel or tyre corrected, so they are noisy.
-- Pre-weekend predictions lean on team qualifying form, so they can undervalue a driver who consistently beats his car (e.g. a recent winner who qualifies mid-grid). Post-qualifying predictions correct this once the grid is known.
-- Drivers with little history (rookies) or teams with no history are flagged in the app; their predictions are extrapolations.
+- **Race-day events:** Safety cars, collisions, weather changes, and strategic decisions are not included.
+- **Regulation changes:** Historical performance may become less relevant following major technical regulation changes.
+- **Practice data:** Best practice lap times are not corrected for fuel load or tyre condition.
+- **Driver performance:** Pre-weekend predictions can underestimate drivers who consistently outperform their cars.
+- **Limited history:** Predictions for rookies and drivers with limited historical data involve greater uncertainty.
 
-## Run
+These limitations should be considered when interpreting individual predictions and model performance.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | LightGBM |
+| Model Explainability | SHAP |
+| Backend | FastAPI, Uvicorn |
+| Testing | Pytest |
+| Dataset | f1db |
+| Containerization | Docker |
+| Deployment | Render |
+| CI/CD | GitHub Actions |
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Git
+- Docker (optional)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd GRIDWISE
+```
+
+Install dependencies:
 
 ```bash
 cd backend
 pip install -r requirements.txt
-git clone --depth 1 https://github.com/f1db/f1db ../../f1db     # data
-python -m app.pipeline --f1db ../../f1db                         # features, evaluation, models (~30 s)
-uvicorn app.main:app --port 8000                                 # http://localhost:8000
-pytest                                                           # 21 tests
 ```
 
-To update with new races (or once qualifying for the next race is added to f1db): `git pull` in the f1db clone and rerun the pipeline. The next-race prediction switches to post-qualifying automatically when the starting grid appears.
+Download the historical dataset:
 
-### Deploy
+```bash
+git clone --depth 1 https://github.com/f1db/f1db ../../f1db
+```
 
-The container includes the precomputed artifacts, so it needs no runtime data access.
+Run the application:
 
-For a local container:
+```bash
+uvicorn app.main:app --port 8000
+```
+
+Access the API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+### Docker
+
+Build the container:
 
 ```bash
 docker build -t gridwise backend
+```
+
+Run the application:
+
+```bash
 docker run --rm -p 8000:8000 gridwise
 ```
 
-For Render:
+## Deployment
 
-1. Push this repository to GitHub.
-2. In Render, choose **New > Blueprint** and connect the repository.
-3. Render reads `render.yaml`, builds `backend/Dockerfile`, and deploys the service.
-4. Confirm the deployment at `/api/health`; the expected status is `{"status":"ok","artifacts_ready":true,"version":"0.2.0"}`.
+GRIDWISE is deployed on **Render** using Docker.
 
-GitHub Actions runs the test suite and builds the container for every push to `main` and every pull request.
+The deployment includes precomputed datasets, model artifacts, and application dependencies, allowing predictions to be served without downloading historical data at runtime.
 
-## API
+The application exposes a health-check endpoint:
 
-`GET /api/upcoming` · `GET /api/races` · `GET /api/predictions/{race_id}` (e.g. `2026-23`) · `GET /api/model/metrics` (accuracy, per-season, paired comparison vs baseline) · `GET /api/model/calibration?stage=` · `GET /api/model/feature-importance?stage=` · `GET /api/health`. OpenAPI docs at `/docs`.
+```text
+/api/health
+```
+
+GitHub Actions automatically runs the test suite and builds the Docker image on pushes to `main` and pull requests.
+
+## API Reference
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/upcoming` | Retrieves the upcoming Grand Prix and its available prediction |
+| `GET /api/races` | Lists available historical races |
+| `GET /api/predictions/{race_id}` | Retrieves race predictions |
+| `GET /api/model/metrics` | Returns model performance and baseline comparisons |
+| `GET /api/model/calibration?stage=` | Returns prediction uncertainty information |
+| `GET /api/model/feature-importance?stage=` | Retrieves model feature importance |
+| `GET /api/health` | Checks application and artifact availability |
+
+Interactive API documentation is available at `/docs`.
+
+---
+
+## Project Objective
+
+GRIDWISE explores the application of machine learning to motorsport analytics through temporal feature engineering, learning-to-rank algorithms, explainable predictions, and rigorous out-of-sample evaluation.
+
+Rather than presenting predictions without context, the platform measures performance against established baselines and makes the strengths and limitations of its models transparent.
+
+**GRIDWISE — Data-driven insights into Formula 1 race outcomes.**
